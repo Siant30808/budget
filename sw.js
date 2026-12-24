@@ -1,10 +1,12 @@
-const CACHE = 'budget-app-v2';
+const CACHE = 'budget-app-v3';
 const STATIC_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './KkleBWA.gif',
-  './Pig_Coin_00000.png'
+  './Pig_Coin_00000.png',
+  './robot.js',
+  './robot-helmet.webp'
 ];
 
 // 安裝：快取靜態資源（不含 index.html）

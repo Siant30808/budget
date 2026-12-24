@@ -38,12 +38,12 @@
   .header-date{font-size:13px;margin-bottom:4px}
   .header-greeting{font-size:18px;font-weight:700;line-height:1.3}
   .coin-spin{width:72px;height:72px;flex-shrink:0;object-fit:contain}
-  .header-period{font-size:11px;background:rgba(255,255,255,.35);border-radius:20px;padding:3px 10px;margin-top:6px;display:inline-flex;align-items:center;gap:4px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4)}
+  .header-period{font-size:12px;background:rgba(255,255,255,.35);border-radius:20px;padding:3px 10px;margin-top:6px;display:inline-flex;align-items:center;gap:4px;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4)}
   .period-dot{width:6px;height:6px;border-radius:50%;background:#2E7D32;animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
   /* Summary */
-  .summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;margin-top:-20px;margin-bottom:12px;position:relative;z-index:2}
-  .summary-small{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px;margin-bottom:14px;position:relative;z-index:2}
+  .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px;margin-top:-20px;margin-bottom:12px;position:relative;z-index:2}
+  .summary-small{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px;margin-bottom:14px;position:relative;z-index:2}
   .sum-card{background:rgba(255,255,255,.7);border-radius:20px;padding:14px 12px;
     box-shadow:6px 6px 14px rgba(170,180,195,.5),-5px -5px 12px rgba(255,255,255,.9);
     border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
@@ -51,9 +51,18 @@
   .sum-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:22px;
     box-shadow:inset 3px 3px 6px rgba(170,180,195,.4),inset -3px -3px 6px rgba(255,255,255,.9);
     background:rgba(255,255,255,.5)}
-  .sum-label{font-size:11px;color:var(--muted);margin-bottom:3px}
+  .sum-label{font-size:12px;color:var(--muted);margin-bottom:3px}
   .sum-val{font-size:18px;font-weight:700;white-space:nowrap}
   .sum-val.balance{color:var(--green)}.sum-val.expense{color:var(--red)}.sum-val.income{color:var(--blue)}
+  /* 小手機：金額獨立一行，五、六位數也放得下 */
+  @media (max-width:411px){
+    .sum-card-inner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+    .sum-card-inner>div:last-child{display:contents}
+    .sum-card-inner .sum-icon{width:36px;height:36px;border-radius:12px}
+    .sum-card-inner .sum-icon svg{width:23px;height:23px}
+    .sum-card-inner .sum-label{align-self:center;margin-bottom:0}
+    .sum-card-inner .sum-val{grid-column:1/-1}
+  }
   /* Quick */
   .section-title{font-size:16px;font-weight:700;padding:0 16px;margin-bottom:10px}  /* Days left bar */
   .period-bar-wrap{margin:0 16px 14px;background:rgba(255,255,255,.7);border-radius:20px;padding:14px 16px;
@@ -67,12 +76,12 @@
     background:rgba(220,225,230,.5)}
   .period-bar-fill{height:100%;border-radius:6px;transition:width .6s;background:linear-gradient(90deg,#4CAF50,#26C6DA,#7E57C2)}
   /* Side panel */
-  .side-panel{padding:0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .side-panel{padding:0 16px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .panel-card{background:#282A2E;border-radius:20px;padding:14px;box-shadow:6px 6px 12px rgba(0,0,0,.4),-4px -4px 10px rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
   .panel-title{font-size:13px;font-weight:700;margin-bottom:10px;color:#E0E0E0}
   .pie-wrap{display:flex;justify-content:center}
   .cat-list{margin-top:6px;overflow:hidden}
-  .cat-row{display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:5px}
+  .cat-row{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:5px}
   .cat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
   .cat-name{flex:1;color:var(--muted)}.cat-pct{font-weight:700;color:var(--text)}
   /* TX */
@@ -91,10 +100,10 @@
   .tx-right{text-align:right}
   .tx-amount{font-size:15px;font-weight:700}
   .tx-amount.inc{color:var(--green)}.tx-amount.exp{color:var(--red)}
-  .tx-pay-badge{font-size:10px;padding:2px 7px;border-radius:10px;margin-top:3px;display:inline-block;font-weight:600}
+  .tx-pay-badge{font-size:12px;padding:2px 7px;border-radius:10px;margin-top:3px;display:inline-block;font-weight:600}
   .tx-pay-badge.cash{background:#E8F5E9;color:#2E7D32}
   .tx-pay-badge.card{background:#E3F2FD;color:#1565C0}
-  .tx-del{background:none;border:none;cursor:pointer;font-size:14px;padding:4px 6px;color:var(--muted);border-radius:8px;transition:background .15s}
+  .tx-del{background:none;border:none;cursor:pointer;font-size:14px;width:44px;height:44px;flex-shrink:0;margin:0 -8px 0 -6px;padding:0;color:var(--muted);border-radius:8px;transition:background .15s}
   .tx-del:hover{background:var(--red-bg);color:var(--red)}
   /* Modal */
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:100;align-items:flex-end;justify-content:center}
@@ -102,20 +111,20 @@
   .modal{background:var(--surface);border-radius:24px 24px 0 0;padding:24px 20px 32px;width:100%;max-width:420px;animation:slideUp .25s}
   @keyframes slideUp{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
   .modal-title{font-size:18px;font-weight:700;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center}
-  .modal-close{background:#EEE;border:none;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .modal-close{background:#EEE;border:none;border-radius:50%;width:44px;height:44px;margin:-7px 0;flex-shrink:0;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
   .type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
   .type-btn{padding:10px;border-radius:10px;border:2px solid var(--border);background:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s}
   .type-btn.active.exp{background:var(--red-bg);border-color:var(--red);color:var(--red)}
   .type-btn.active.inc{background:var(--green-bg);border-color:var(--green);color:var(--green)}
   .pay-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-  .pay-btn{padding:9px;border-radius:10px;border:2px solid var(--border);background:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--muted)}
+  .pay-btn{min-height:44px;padding:9px;border-radius:10px;border:2px solid var(--border);background:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--muted)}
   .pay-btn.active.cash{background:#E8F5E9;border-color:var(--green);color:var(--green)}
   .pay-btn.active.card{background:#E3F2FD;border-color:var(--blue);color:var(--blue)}
   .field{margin-bottom:13px}
   .field label{font-size:12px;color:var(--muted);display:block;margin-bottom:5px}
-  .field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;outline:none;background:#FAFAFA}
+  .field input,.field select{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1.5px solid var(--border);border-radius:10px;font-size:16px;font-family:inherit;outline:none;background:#FAFAFA}
   .field input:focus,.field select:focus{border-color:var(--green-light);background:#fff}
-  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .submit-btn{width:100%;padding:14px;border-radius:14px;border:none;font-size:16px;font-weight:700;cursor:pointer;color:#fff;margin-top:6px}
   .submit-btn.exp{background:linear-gradient(135deg,var(--red-light),var(--red))}
   .submit-btn.inc{background:linear-gradient(135deg,#43A047,var(--green))}
@@ -125,39 +134,16 @@
     background:transparent;border:none;padding:0;cursor:pointer;
     z-index:9998;transition:transform .15s;overflow:visible;opacity:1!important;display:block}
   .fab:active{transform:scale(.92)}
+  body:has(.modal-overlay.open) .fab{visibility:hidden}
   @media (max-height:500px){.fab{display:none}}
-  .plasma-sphere{position:relative;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--color-dark,#0a2e0e),#02060d);box-shadow:0 10px 25px rgba(0,0,0,.8);transition:background .4s ease;perspective:300px;overflow:hidden;transform:scale(0.3555);transform-origin:top left;pointer-events:none;}
-  .plasma-sphere::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset -12px -12px 30px rgba(0,0,0,.95),inset 4px 4px 15px rgba(255,255,255,.35),inset 0 0 8px rgba(255,255,255,.6);pointer-events:none;z-index:15;}
-  .r-glass{position:absolute;top:3%;left:12%;width:76%;height:45%;border-radius:50%/60% 60% 40% 40%;background:linear-gradient(to bottom,rgba(255,255,255,.6),rgba(255,255,255,0));pointer-events:none;z-index:10;}
-  .r-look{position:absolute;inset:0;transition:transform .4s cubic-bezier(.4,0,.2,1);z-index:5;}
-  .r-face{position:relative;width:100%;height:100%;color:var(--color-light,#4caf50);filter:drop-shadow(0 0 5px currentColor) drop-shadow(0 0 15px currentColor) brightness(1.3);}
-  .r-eyes::before,.r-eyes::after{content:'';position:absolute;top:50px;width:36px;height:30px;background-color:currentColor;border-radius:40px 40px 12px 12px;transition:all .3s cubic-bezier(.34,1.56,.64,1);}
-  .r-eyes::before{left:32px;}.r-eyes::after{right:32px;}
-  .r-mouth::before{content:'';position:absolute;bottom:40px;left:82px;width:16px;height:8px;background-color:currentColor;border-radius:10px;opacity:.4;transition:all .3s ease;}
-  .r-led{position:absolute;inset:-20px;background-image:radial-gradient(circle at 35% 35%,rgba(255,255,255,.8) 0%,rgba(255,255,255,0) 25%),radial-gradient(circle at 65% 65%,rgba(0,0,0,.9) 0%,rgba(0,0,0,0) 35%),radial-gradient(circle at 50% 50%,transparent 35%,rgba(0,0,0,.7) 42%,rgba(0,0,0,.95) 48%),radial-gradient(circle at 50% 50%,transparent 45%,#050505 50%);background-size:6px 6px;z-index:8;pointer-events:none;}
-  .auto-blink .r-eyes::before,.auto-blink .r-eyes::after{height:6px!important;top:74px!important;border-radius:10px!important;}
-  .state-happy .r-eyes::before,.state-happy .r-eyes::after{height:20px;width:34px;background-color:transparent;border-top:10px solid currentColor;border-radius:50px 50px 0 0;top:55px;}
-  .state-happy .r-mouth::before{width:20px;height:10px;background:transparent;opacity:1;border-bottom:6px solid currentColor;border-radius:50%;bottom:38px;left:80px;}
-  .state-nervous .r-eyes::before,.state-nervous .r-eyes::after{height:26px;border-radius:40px 40px 20px 20px;top:55px;}
-  .state-nervous .r-eyes::before{transform:rotate(-15deg);left:28px;}.state-nervous .r-eyes::after{transform:rotate(15deg);right:28px;}
-  .state-nervous .r-mouth::before{width:10px;height:10px;left:85px;bottom:35px;border-radius:50%;opacity:.8;}
-  @keyframes shiver{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,2px)}}
-  .state-nervous .r-face{animation:shiver .15s infinite;}
-  .state-angry .r-eyes::before,.state-angry .r-eyes::after{height:24px;top:60px;border-radius:10px 10px 30px 30px;}
-  .state-angry .r-eyes::before{transform:rotate(25deg);left:35px;}.state-angry .r-eyes::after{transform:rotate(-25deg);right:35px;}
-  .state-angry .r-mouth::before{width:24px;left:78px;height:4px;opacity:.9;bottom:45px;}
-  .state-dizzy .r-eyes::before,.state-dizzy .r-eyes::after{background-color:transparent;width:26px;height:26px;border-radius:4px;top:55px;}
-  .state-dizzy .r-eyes::before{border-top:8px solid currentColor;border-right:8px solid currentColor;transform:rotate(65deg);left:30px;}
-  .state-dizzy .r-eyes::after{border-top:8px solid currentColor;border-left:8px solid currentColor;transform:rotate(-65deg);right:30px;}
-  .state-dizzy .r-mouth::before{opacity:0;}
-  @keyframes dizzySway{0%,100%{transform:rotate(0) translate(0,0)}25%{transform:rotate(8deg) translate(3px,-2px)}75%{transform:rotate(-8deg) translate(-3px,2px)}}
-  .state-dizzy .r-face{animation:dizzySway 3s ease-in-out infinite;}
+  /* 畫布比按鈕略大，讓機器人看得清楚；點擊與拖曳範圍仍是按鈕本身 */
+  .robo{position:absolute;left:-6px;top:-6px;width:76px;height:76px;display:block;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
   /* Modal 底部加padding避免被導航列遮住 */
   .modal{background:var(--surface);border-radius:24px 24px 0 0;padding:24px 20px 100px;width:100%;max-width:420px;animation:slideUp .25s;max-height:90vh;overflow-y:auto}
   /* Nav */
-  .nav{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 16px;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;z-index:9999;border-radius:20px 20px 0 0;background-color:rgba(255,255,255,.82)!important;border-top:1px solid rgba(255,255,255,.5)}
+  .nav{display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 16px;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;z-index:9999;border-radius:20px 20px 0 0;background-color:rgba(255,255,255,.97)!important;border-top:1px solid rgba(255,255,255,.5)}
   .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0}
-  .nav-icon{font-size:22px}.nav-label{font-size:11px;color:var(--muted)}
+  .nav-icon{font-size:22px}.nav-label{font-size:12px;color:var(--muted)}
   .nav-item.active .nav-label{color:var(--green);font-weight:700}
   /* nav 固定後需要底部留空間 */
   .page.active{padding-bottom:70px}
@@ -185,7 +171,7 @@
   .settings-row-info{flex:1}
   .settings-row-label{font-size:14px;font-weight:600}
   .settings-row-sub{font-size:12px;color:var(--muted);margin-top:2px}
-  .settings-row input{border:1.5px solid var(--border);border-radius:10px;padding:8px 12px;font-size:14px;font-family:inherit;outline:none;background:#FAFAFA;width:110px;text-align:right}
+  .settings-row input{border:1.5px solid var(--border);border-radius:10px;min-height:44px;padding:8px 12px;font-size:16px;font-family:inherit;outline:none;background:#FAFAFA;width:110px;text-align:right}
   .settings-row input:focus{border-color:var(--green-light);background:#fff}
   .save-settings-btn{width:100%;padding:14px;border-radius:14px;border:none;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,#43A047,#1B5E20);margin-top:4px}
   .export-btn{width:100%;padding:13px;border-radius:14px;border:none;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1976D2,#0D47A1);margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -231,7 +217,7 @@
   .report-amt-neg{color:var(--red);font-weight:700}
   .report-amt-pos{color:var(--green);font-weight:700}
   .report-amt-blue{color:var(--blue);font-weight:700}
-  .report-card{background:rgba(255,255,255,.85);border-radius:20px;padding:0 4px;
+  .report-card{overflow-x:auto;background:rgba(255,255,255,.85);border-radius:20px;padding:0 4px;
     box-shadow:6px 6px 14px rgba(170,180,195,.4),-5px -5px 12px rgba(255,255,255,.9);
     border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(14px)}
   .report-empty{text-align:center;padding:40px 20px;color:var(--muted);font-size:14px}
@@ -351,16 +337,16 @@
     </div>
 
     <!-- 當前存款卡片 - 淡紫色 Neumorphism -->
-    <div onclick="openSavingsEdit()" style="margin:0 16px 14px;background:linear-gradient(135deg,#7986CB,#9575CD,#8C9EFF);border-radius:20px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;
+    <div onclick="openSavingsEdit()" style="margin:0 16px 14px;background:linear-gradient(135deg,#5463B8,#7E57C2,#5A68CC);border-radius:20px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;
       box-shadow:6px 6px 14px rgba(140,148,200,.45),-5px -5px 12px rgba(255,255,255,.7);
       border:1px solid rgba(255,255,255,.6);cursor:pointer">
       <div style="flex:1">
-        <div style="font-size:12px;color:rgba(255,255,255,.85);margin-bottom:8px;display:flex;align-items:center;gap:6px">
+        <div style="font-size:12px;color:#fff;margin-bottom:8px;display:flex;align-items:center;gap:6px">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="3" width="12" height="9" rx="1.5"/><path d="M4 3V2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/></svg>
           當前存款（自動計算）
         </div>
         <div style="font-size:28px;font-weight:800;color:#fff;line-height:1;margin-bottom:8px" id="s-savings-calc">NT$0</div>
-        <div style="font-size:11px;color:rgba(255,255,255,.65)">存款基準 + 本期結餘｜點擊更新基準</div>
+        <div style="font-size:12px;color:#fff">基準 + 本期結餘｜點擊更新</div>
       </div>
       <div id="pig-wrap" style="position:relative;display:inline-flex;align-items:center;justify-content:center">
 
@@ -374,7 +360,7 @@
     <!-- 預算進度 -->
     <div class="period-bar-wrap">
       <div class="period-bar-top">
-        <span class="period-bar-label" id="budget-label">本期預算進度</span>
+        <span class="period-bar-label" id="budget-label">本期現金預算</span>
         <span class="period-bar-days" id="days-left"></span>
       </div>
       <div class="period-bar"><div class="period-bar-fill" id="period-fill" style="width:0%"></div></div>
@@ -449,12 +435,12 @@
         </div>
         <div class="settings-row">
           <div class="settings-row-icon">🏦</div>
-          <div class="settings-row-info"><div class="settings-row-label">當前存款</div><div class="settings-row-sub">NT$</div></div>
+          <div class="settings-row-info"><div class="settings-row-label">存款基準</div><div class="settings-row-sub">發薪當天存款 NT$</div></div>
           <input type="number" inputmode="decimal" id="set-savings" min="0" placeholder="0">
         </div>
         <div class="settings-row">
           <div class="settings-row-icon">💰</div>
-          <div class="settings-row-info"><div class="settings-row-label">每期預算</div><div class="settings-row-sub">NT$</div></div>
+          <div class="settings-row-info"><div class="settings-row-label">每期現金預算</div><div class="settings-row-sub">不含刷卡 NT$</div></div>
           <input type="number" inputmode="decimal" id="set-budget" min="0" placeholder="15000">
         </div>
       </div>
@@ -468,7 +454,7 @@
           <input type="file" id="bgFileInput" accept="image/*" onchange="handleBgUpload(event)">
           <div style="font-size:26px;margin-bottom:4px">🖼️</div>
           <div style="font-size:13px;font-weight:600">點擊上傳背景圖片</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:3px">JPG / PNG / WEBP，10MB 以內</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px">JPG / PNG / WEBP，10MB 以內</div>
         </div>
         <div class="bg-opacity-row">
           <span style="color:var(--muted)">透明度</span>
@@ -493,12 +479,12 @@
                 <div class="settings-row-sub" id="ls-usage-text">計算中...</div>
               </div>
             </div>
-            <span id="ls-status-badge" style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;transition:all .3s"></span>
+            <span id="ls-status-badge" style="font-size:12px;font-weight:700;padding:3px 8px;border-radius:8px;transition:all .3s"></span>
           </div>
           <div class="period-bar" style="width:100%;height:6px;margin-top:6px">
             <div class="period-bar-fill" id="ls-progress" style="width:0%;transition:width .4s ease,background .3s"></div>
           </div>
-          <div id="ls-tip" style="font-size:11px;margin-top:6px;width:100%;line-height:1.4;transition:color .3s"></div>
+          <div id="ls-tip" style="font-size:12px;margin-top:6px;width:100%;line-height:1.4;transition:color .3s"></div>
         </div>
 
         <div class="settings-row" style="padding:12px 0">
@@ -553,16 +539,7 @@
 </div>
 
 <button class="fab" id="fab" aria-label="新增">
-  <div class="plasma-sphere" id="robot-sphere">
-    <div class="r-look" id="robot-look">
-      <div class="r-face" id="robot-face">
-        <div class="r-eyes"></div>
-        <div class="r-mouth"></div>
-      </div>
-    </div>
-    <div class="r-led"></div>
-    <div class="r-glass"></div>
-  </div>
+  <canvas class="robo" id="robo" width="228" height="228" aria-hidden="true"></canvas>
 </button>
 
 <div class="nav">
@@ -591,7 +568,7 @@
 <!-- 記帳 Modal -->
 <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal">
-    <div class="modal-title"><span id="modalTitle">新增支出</span><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-title"><span id="modalTitle">新增支出</span><button class="modal-close" aria-label="關閉" onclick="closeModal()">✕</button></div>
     <div class="type-toggle">
       <button class="type-btn exp" id="btn-exp" onclick="setType('expense')">💸 支出</button>
       <button class="type-btn inc" id="btn-inc" onclick="setType('income')">💵 收入</button>
@@ -613,9 +590,9 @@
 <!-- 存款 Modal -->
 <div class="modal-overlay" id="savings-modal" onclick="if(event.target===this)closeSavingsEdit()">
   <div class="modal">
-    <div class="modal-title"><span>🏦 設定存款基準</span><button class="modal-close" onclick="closeSavingsEdit()">✕</button></div>
+    <div class="modal-title"><span>🏦 設定存款基準</span><button class="modal-close" aria-label="關閉" onclick="closeSavingsEdit()">✕</button></div>
     <div style="font-size:13px;color:var(--muted);margin-bottom:16px">輸入發薪當天的實際存款金額，系統會自動加上本期結餘計算目前存款</div>
-    <div class="field"><label>當前存款 (NT$)</label><input type="number" inputmode="decimal" id="savings-input" placeholder="0" min="0" style="font-size:18px;font-weight:700"></div>
+    <div class="field"><label>存款基準 (NT$)</label><input type="number" inputmode="decimal" id="savings-input" placeholder="0" min="0" style="font-size:18px;font-weight:700"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px">
       <button onclick="closeSavingsEdit()" style="padding:13px;border-radius:14px;border:1.5px solid var(--border);background:none;font-size:15px;font-weight:600;cursor:pointer">取消</button>
       <button onclick="saveSavings()" style="padding:13px;border-radius:14px;border:none;background:linear-gradient(135deg,#8E24AA,#6A1B9A);color:#fff;font-size:15px;font-weight:700;cursor:pointer">✅ 儲存</button>
@@ -625,6 +602,7 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="robot.js"></script>
 <script>
 const CATS={
   expense:[{e:'🍜',n:'餐飲'},{e:'🚌',n:'交通'},{e:'🛍️',n:'購物'},{e:'🎮',n:'娛樂'},{e:'🏠',n:'住宿'},{e:'💊',n:'醫療'},{e:'📚',n:'教育'},{e:'📋',n:'其他'}],
@@ -704,6 +682,7 @@ function save(){
   },{passive:false});
 
   fab.addEventListener('touchend',e=>{
+    e.preventDefault(); // 避免補發的點擊落到剛打開的視窗上
     isDragging=false;
     fab.style.transition='transform .15s';
     if(!moved){
@@ -908,7 +887,7 @@ function updateSummary(){
   const totalDays=Math.round((new Date(p.endStr)-new Date(p.startStr))/86400000)+1;
   const elapsed=totalDays-daysLeft;
   document.getElementById('days-left').textContent=`剩 ${daysLeft} 天`;
-  document.getElementById('budget-label').textContent=`本期預算（第 ${elapsed}/${totalDays} 天）`;
+  document.getElementById('budget-label').textContent=`本期現金預算（第 ${elapsed}/${totalDays} 天）`;
 }
 
 // ── 圓餅圖 ──
@@ -918,8 +897,18 @@ const _pieAnimMap={};
 function drawPie(canvasId, legendId, list, colors){
   var catMap={};
   list.forEach(function(t){catMap[t.cat]=(catMap[t.cat]||0)+t.amount;});
-  var cats=Object.keys(catMap), vals=cats.map(function(c){return catMap[c];});
+  var cats=Object.keys(catMap).sort(function(a,b){return catMap[b]-catMap[a];});
+  var vals=cats.map(function(c){return catMap[c];});
   var total=vals.reduce(function(s,v){return s+v;},0);
+  if(cats.length>5){
+    var restCount=cats.length-4, rest=vals.slice(4).reduce(function(s,v){return s+v;},0);
+    cats=cats.slice(0,4).concat('其餘 '+restCount+' 類'); vals=vals.slice(0,4).concat(rest);
+  }
+  // 最大餘數法：四捨五入後合計仍為 100%
+  var raw=vals.map(function(v){return total?v/total*100:0;}), pcts=raw.map(Math.floor);
+  var short=total?100-pcts.reduce(function(s,v){return s+v;},0):0;
+  raw.map(function(v,i){return i;}).sort(function(a,b){return (raw[b]-pcts[b])-(raw[a]-pcts[a]);})
+    .slice(0,short).forEach(function(i){pcts[i]++;});
   var cv=document.getElementById(canvasId), ctx=cv.getContext('2d');
   var dpr=window.devicePixelRatio||1;
   var W=130, H=130;
@@ -930,14 +919,13 @@ function drawPie(canvasId, legendId, list, colors){
   var outerR=W*0.42, innerR=W*0.26, midR=(outerR+innerR)/2;
 
   var legendEl=document.getElementById(legendId);
-  var items=cats.slice(0,4);
   if(total){
-    legendEl.innerHTML='<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;margin-top:10px">'
-      +items.map(function(c,i){
-        return '<div style="display:flex;align-items:center;gap:4px;font-size:11px">'
+    legendEl.innerHTML='<div style="display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px">'
+      +cats.map(function(c,i){
+        return '<div style="display:flex;align-items:center;gap:6px;font-size:12px">'
           +'<span style="width:10px;height:10px;border-radius:50%;background:'+colors[i%colors.length]+';flex-shrink:0;display:inline-block;box-shadow:0 0 4px '+colors[i%colors.length]+'"></span>'
           +'<span style="color:#A0A5B0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+c+'</span>'
-          +'<span style="font-weight:700;color:#E0E0E0">('+Math.round(vals[i]/total*100)+'%)</span>'
+          +'<span style="font-weight:700;color:#E0E0E0">('+(pcts[i]||'&lt;1')+'%)</span>'
           +'</div>';
       }).join('')+'</div>';
   } else { legendEl.innerHTML=''; }
@@ -1072,7 +1060,7 @@ function renderTx(){
             <div class="tx-amount ${t.type==='income'?'inc':'exp'}">${t.type==='income'?'+':'-'}${fmt(t.amount)}</div>
             ${t.type==='expense'?`<div class="tx-pay-badge ${t.pay==='信用卡'?'card':'cash'}">${t.pay}</div>`:''}
           </div>
-          <button class="tx-del" onclick="deleteTx(${t.id})">🗑️</button>
+          <button class="tx-del" aria-label="刪除這筆記錄" onclick="deleteTx(${t.id})">🗑️</button>
         </div>`).join('')}
     </div>`).join('');
 }
@@ -1170,7 +1158,7 @@ function renderCardStats(){
             <div style="flex:1;height:6px;background:#EEE;border-radius:4px;overflow:hidden">
               <div style="width:${pct}%;height:100%;background:${color};border-radius:4px"></div>
             </div>
-            <span style="font-size:11px;color:var(--muted);min-width:28px">${pct}%</span>
+            <span style="font-size:12px;color:var(--muted);min-width:28px">${pct}%</span>
           </div>
         </div>
         <div class="cc-cat-amt" style="color:${color}">${fmt(amt)}</div>
@@ -1456,60 +1444,22 @@ function renderReport(){
 })();
 
 // ── 機器人 FAB ──
-const _rStages = [
-  { cls:'state-happy',   light:'#4caf50', dark:'#0a2e0e' },
-  { cls:'',              light:'#00e5ff', dark:'#001a33' },
-  { cls:'state-nervous', light:'#ffdd00', dark:'#332b00' },
-  { cls:'state-angry',   light:'#ff1144', dark:'#330008' },
-  { cls:'state-dizzy',   light:'#d400ff', dark:'#2a0033' },
-];
-let _rCur = 0;
+// 依預算使用率換表情：20% 以下、40%、60%、80%、80% 以上
+const _rEmotions = ['happy', 'auto', 'confused', 'angry', 'sad'];
+let _robo = null;
 
 function updateFabRobot(pct){
+  if(!_robo) return;
   const idx = pct<=20?0 : pct<=40?1 : pct<=60?2 : pct<=80?3 : 4;
-  if(idx === _rCur) return;
-  _rCur = idx;
-  const stage  = _rStages[idx];
-  const sphere = document.getElementById('robot-sphere');
-  const face   = document.getElementById('robot-face');
-  if(!sphere||!face) return;
-  sphere.style.setProperty('--color-light', stage.light);
-  sphere.style.setProperty('--color-dark',  stage.dark);
-  _rStages.forEach(s => s.cls && face.classList.remove(s.cls));
-  if(stage.cls) face.classList.add(stage.cls);
+  if(_robo.emotion !== _rEmotions[idx]) _robo.setEmotion(_rEmotions[idx]);
 }
 
 (function initRobot(){
-  const sphere = document.getElementById('robot-sphere');
-  const face   = document.getElementById('robot-face');
-  const look   = document.getElementById('robot-look');
-  if(!sphere||!face||!look) return;
-  sphere.style.setProperty('--color-light','#4caf50');
-  sphere.style.setProperty('--color-dark','#0a2e0e');
-  face.classList.add('state-happy');
-
-  function randomLook(){
-    var dirs=[[0,0],[0,-12],[0,15],[-18,0],[18,0],[-14,-10],[14,-10],[-14,12],[14,12]];
-    var nervous = _rCur===2||_rCur===4;
-    var dir = Math.random()>(nervous?0.3:0.6) ? dirs[Math.floor(Math.random()*dirs.length)] : [0,0];
-    var x=dir[0], y=dir[1];
-    look.style.transform = 'translateX('+x+'px) translateY('+y+'px) rotateX('+(-y)+'deg) rotateY('+x+'deg)';
-    setTimeout(randomLook, nervous?(500+Math.random()*1000):(1500+Math.random()*2500));
-  }
-  randomLook();
-
-  function randomBlink(){
-    if(_rCur===0||_rCur===1){
-      face.classList.add('auto-blink');
-      setTimeout(function(){ face.classList.remove('auto-blink'); }, 150);
-    }
-    setTimeout(randomBlink, _rCur===2?(1000+Math.random()*2000):(2500+Math.random()*4000));
-  }
-  randomBlink();
+  const canvas = document.getElementById('robo');
+  if(!canvas || typeof createRobo!=='function') return;
+  _robo = createRobo(canvas, { helmet:'robot-helmet.webp' });
+  _robo.setEmotion(_rEmotions[0]);
 })();
-
-
-
 
 // ── 匯出 Excel（按週期） ──
 function exportExcel(){
@@ -1614,43 +1564,6 @@ function setHeader(){
   const h=now.getHours();
   const g=h<6?'夜深了，注意休息！🌙':h<12?'早安！今天也要加油☀️':h<18?'下午好，記得記帳':'晚上好！今日帳記了嗎✨';
   document.getElementById('hdr-greeting').textContent=`你好，${cfg.username}！${g}`;
-  // 套用時段主題到 FAB
-  const fab=document.getElementById('fab');
-  if(fab){
-    const themes={
-      night:{
-        bg:'rgba(63,81,181,.32)',
-        shadow:'0 12px 36px rgba(63,81,181,.5),0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(63,81,181,.3)',
-        refract:'rgba(120,140,255,.2)'
-      },
-      morning:{
-        bg:'rgba(255,140,0,.28)',
-        shadow:'0 12px 36px rgba(230,81,0,.5),0 4px 12px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(230,81,0,.3)',
-        refract:'rgba(255,200,100,.2)'
-      },
-      noon:{
-        bg:'rgba(21,101,192,.28)',
-        shadow:'0 12px 36px rgba(21,101,192,.5),0 4px 12px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(21,101,192,.3)',
-        refract:'rgba(100,180,255,.2)'
-      },
-      evening:{
-        bg:'rgba(123,31,162,.32)',
-        shadow:'0 12px 36px rgba(123,31,162,.5),0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 6px rgba(123,31,162,.3)',
-        refract:'rgba(200,130,255,.2)'
-      },
-      latenight:{
-        bg:'rgba(30,30,80,.35)',
-        shadow:'0 12px 36px rgba(30,30,100,.5),0 4px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 6px rgba(30,30,100,.3)',
-        refract:'rgba(100,100,200,.2)'
-      }
-    };
-    const key=h<6?'night':h<12?'morning':h<17?'noon':h<20?'evening':'latenight';
-    const t=themes[key];
-    fab.style.background=t.bg;
-    fab.style.boxShadow=t.shadow;
-    // 折射內光
-    fab.style.setProperty('--fab-refract', t.refract);
-  }
 }
 
 // ── 初始化 ──
